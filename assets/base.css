@@ -886,3 +886,5 @@ html:not(.js) .gallery__bar { display: none; }
 /* Page title above full width sections: same left edge as they have, and no double gap. */
 .shopify-section:has(> .section > h1 + .rte:empty):has(+ .shopify-section > .brand-section) > .section { max-width: calc(var(--page-width) + 40px); padding-block: 28px 20px; }
 .shopify-section:has(> .section > h1 + .rte:empty):has(+ .shopify-section > .brand-section) h1 { margin: 0; }
+/* The two brand bands name themselves, so their heading is for screen readers only. */
+.lines--compact .page-width > h2 { position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
