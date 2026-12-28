@@ -380,6 +380,7 @@
     const steps = [...root.querySelectorAll('[data-finder-step]')];
     const strings = JSON.parse(root.querySelector('[data-finder-strings]').textContent);
     const progress = root.querySelector('[data-finder-progress]');
+    const bar = root.querySelector('[data-finder-bar]');
     const back = root.querySelector('[data-finder-back]');
     const results = root.querySelector('[data-finder-results]');
     const heading = root.querySelector('[data-finder-heading]');
@@ -401,6 +402,8 @@
       results.hidden = true;
       back.hidden = index === 0;
       progress.textContent = strings.progress.replace('[current]', index + 1).replace('[total]', steps.length);
+      bar.hidden = false;
+      bar.firstElementChild.style.width = `${((index + 1) / steps.length) * 100}%`;
       if (focus) steps[index].querySelector('button').focus({ preventScroll: true });
     };
 
@@ -443,6 +446,7 @@
       }));
       progress.textContent = '';
       heading.textContent = !found.length ? strings.none : found.some(({ exact }) => exact) ? strings.exact : strings.near;
+      bar.hidden = true;
       results.hidden = false;
       back.hidden = false;
       heading.focus({ preventScroll: true });
