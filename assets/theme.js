@@ -296,6 +296,27 @@
     ).observe(button);
   };
 
+  /* First view films. Only the ones on screen load; none when the visitor asked for less motion or less data. */
+  const initShopHero = (root) => {
+    const pause = root.querySelector('[data-hero-pause]');
+    const films = [...root.querySelectorAll('video')];
+    if (!films.length || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+    let stopped = false;
+    let inView = true;
+    const update = () => films.forEach((film) => {
+      film.muted = true;
+      if (stopped || !inView || !film.checkVisibility()) { film.pause(); return; }
+      film.play().then(() => { film.classList.add('is-playing'); pause.hidden = false; }).catch(() => { /* autoplay refused: the still picture stays */ });
+    });
+    pause.addEventListener('click', () => {
+      stopped = !stopped;
+      pause.setAttribute('aria-pressed', String(stopped));
+      update();
+    });
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }).observe(root);
+    matchMedia('(min-width: 750px)').addEventListener('change', update);
+  };
+
   /* One choice of metal changes every pendant, and each link opens on that colour. */
   const initMetals = (root) => {
     const show = (metal) => root.querySelectorAll('li').forEach((item) => {
@@ -595,6 +616,7 @@
     scope.querySelectorAll('[data-slider]').forEach(initSlider);
     scope.querySelectorAll('[data-scenes]').forEach(initScenes);
     scope.querySelectorAll('[data-hero-quiz]').forEach(initHeroQuiz);
+    scope.querySelectorAll('[data-shop-hero]').forEach(initShopHero);
   };
   init(document);
   document.addEventListener('shopify:section:load', (event) => init(event.target));
