@@ -298,6 +298,21 @@
   };
 
   /* Native horizontal scrolling; the buttons are a mouse and keyboard convenience. */
+  /* First finder question in the hero: pass the answer on and continue with question two. */
+  const initHeroQuiz = (root) => {
+    root.addEventListener('click', (event) => {
+      const choice = event.target.closest('[data-shape]');
+      const finder = document.querySelector('[data-finder]');
+      const answer = choice && finder && [...finder.querySelectorAll('[data-finder-step="shape"] button')].find((button) => button.value === choice.dataset.shape);
+      if (!answer) return;
+      event.preventDefault();
+      if (answer.closest('[data-finder-step]').hidden) finder.querySelector('[data-finder-reset]').click();
+      answer.click();
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      finder.closest('section').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+    });
+  };
+
   /* Hero scenes: the buttons follow the photo on screen and open the one that is tapped. */
   const initScenes = (root) => {
     const track = root.querySelector('[data-scenes-track]');
@@ -494,6 +509,7 @@
     scope.querySelectorAll('[data-coupon]').forEach(initCoupon);
     scope.querySelectorAll('[data-slider]').forEach(initSlider);
     scope.querySelectorAll('[data-scenes]').forEach(initScenes);
+    scope.querySelectorAll('[data-hero-quiz]').forEach(initHeroQuiz);
   };
   init(document);
   document.addEventListener('shopify:section:load', (event) => init(event.target));

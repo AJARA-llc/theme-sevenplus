@@ -194,6 +194,18 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .hero-scenes__content p { margin-bottom: 14px; color: var(--color-muted); }
 .hero-scenes__actions { display: grid; justify-items: center; gap: 10px; }
 .hero-scenes .button { width: 100%; padding-inline: 12px; }
+.hero-quiz { width: 100%; }
+.hero-quiz .hero-quiz__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 8px; color: var(--color-text); font-size: .9375rem; line-height: 1.6; }
+.hero-quiz__title span { padding: 0 8px; background: var(--color-button); color: var(--color-button-text); font-size: .75rem; line-height: 1.8; }
+.hero-quiz__options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hero-quiz a { display: grid; background: var(--color-surface); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.5; outline: 1px solid var(--color-line); outline-offset: -1px; }
+.hero-quiz a:is(:hover, :active) { outline: 2px solid var(--color-text); outline-offset: -2px; }
+.hero-quiz a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+.hero-quiz a > span:last-child { padding: 5px 2px 6px; }
+.hero-quiz__photo { position: relative; display: block; height: 84px; overflow: hidden; }
+.hero-scenes .hero-quiz__photo :is(img, svg) { position: absolute; top: 50%; left: 50%; width: 84px; max-width: none; height: auto; transform: translate(-50%, -62%); mix-blend-mode: multiply; }
+.hero-facts { display: grid; justify-items: center; gap: 2px; margin-top: 12px; color: var(--color-muted); font-size: .8125rem; line-height: 1.6; text-align: center; }
+.hero-facts a { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; text-decoration: none; }
 @media (min-width: 750px) {
   .hero-scenes { height: min(calc(100svh - 112px), 900px); }
   .hero-scenes__track > li { flex: 1 1 0; }
@@ -205,6 +217,9 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
   .hero-scenes__content p { grid-column: 1; margin: 0; }
   .hero-scenes__actions { grid-area: 1 / 2 / 3 / 3; }
   .hero-scenes .button { min-width: 300px; }
+  .hero-scenes__content:has(.hero-quiz) { grid-template-columns: 1fr minmax(380px, 440px); align-items: center; }
+  .hero-scenes__content:has(.hero-quiz) h2 br { display: inline; }
+  .hero-facts { grid-column: 1; justify-items: start; margin: 0; text-align: left; }
 }
 
 /* Choose a metal, see every shape in it. White studio photos sink into the surface colour. */
