@@ -320,7 +320,7 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .brand-section .brand-story__media { order: 0; margin-inline: -20px; }
 .brand-section .brand-story > :last-child { order: 2; }
 .brand-story { display: grid; gap: 28px; }
-.brand-story__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
+.brand-story__media { aspect-ratio: 1; overflow: hidden; background: var(--color-surface); }
 .brand-story__media img { object-position: 50% 20%; }
 .brand-story__link { margin: 20px 0 0; }
 .voices { display: grid; gap: 28px; }
