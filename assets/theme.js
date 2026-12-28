@@ -187,15 +187,6 @@
     markAvailability();
   };
 
-  /* Wide screens show the first seven photos; the button opens the rest. */
-  const initGallery = (root) => {
-    root.querySelector('[data-gallery-more]')?.addEventListener('click', (event) => {
-      root.classList.add('is-open');
-      root.querySelectorAll('.product__media')[7]?.scrollIntoView({ block: 'nearest' });
-      event.currentTarget.remove();
-    });
-  };
-
   /* Long descriptions: every h2 becomes a section that opens on tap; the first one starts open. Nothing is removed. */
   const initDescription = (root) => {
     [...root.querySelectorAll('h2')].forEach((title, index) => {
@@ -328,14 +319,20 @@
     const buttons = [...root.querySelectorAll('[data-scenes-nav] button')];
     if (!track || !buttons.length) return;
     const slides = [...track.children];
+    const steps = [...root.querySelectorAll('[data-scenes-step]')];
+    let current = 0;
     const update = () => {
       const active = Math.min(slides.length - 1, Math.round(track.scrollLeft / slides[0].offsetWidth));
+      current = active;
+      steps.forEach((step) => { step.disabled = step.dataset.scenesStep === '1' ? active === slides.length - 1 : active === 0; });
       buttons.forEach((button, index) => (index === active ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current')));
     };
-    buttons.forEach((button, index) => button.addEventListener('click', () => {
+    const open = (index) => {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
-    }));
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => open(index)));
+    steps.forEach((step) => step.addEventListener('click', () => open(Math.min(slides.length - 1, Math.max(0, current + Number(step.dataset.scenesStep))))));
     track.addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     update();
@@ -517,7 +514,6 @@
     scope.querySelectorAll('[data-product]').forEach(initProduct);
     scope.querySelectorAll('[data-product]').forEach(initSticky);
     scope.querySelectorAll('[data-description]').forEach(initDescription);
-    scope.querySelectorAll('[data-gallery]').forEach(initGallery);
     scope.querySelectorAll('[data-hero]').forEach(initHero);
     scope.querySelectorAll('[data-metals]').forEach(initMetals);
     scope.querySelectorAll('[data-coupon]').forEach(initCoupon);
