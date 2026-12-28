@@ -221,6 +221,23 @@
     ).observe(button);
   };
 
+  /* Instagram posts weigh over 1 MB each, so each one loads only when it is about to be seen. */
+  const initEmbeds = (root) => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+        observer.unobserve(target);
+        const frame = document.createElement('iframe');
+        frame.src = target.dataset.embedSrc;
+        frame.title = target.dataset.embedTitle;
+        frame.allow = 'encrypted-media; picture-in-picture';
+        frame.allowFullscreen = true;
+        target.replaceChildren(frame);
+      }),
+      { rootMargin: '200px 0px' }
+    );
+    root.querySelectorAll('[data-embed-src]').forEach((slot) => observer.observe(slot));
+  };
+
   /* One choice of metal changes every pendant, and each link opens on that colour. */
   const initMetals = (root) => {
     const show = (metal) => root.querySelectorAll('li').forEach((item) => {
@@ -520,6 +537,7 @@
     scope.querySelectorAll('[data-slider]').forEach(initSlider);
     scope.querySelectorAll('[data-scenes]').forEach(initScenes);
     scope.querySelectorAll('[data-hero-quiz]').forEach(initHeroQuiz);
+    initEmbeds(scope);
   };
   init(document);
   document.addEventListener('shopify:section:load', (event) => init(event.target));
