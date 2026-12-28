@@ -185,7 +185,8 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 }
 
 /* Hero with worn scenes. Phones: one photo at a time, with small buttons that show which one is open. Wider screens: all side by side. */
-.hero-scenes { display: grid; grid-template-rows: minmax(250px, 1fr) auto; height: calc(100svh - 54px); min-height: 590px; max-height: 860px; }
+/* The first view always ends exactly at the bottom of the screen: the photo takes whatever height the text leaves. 61px and 73px are the header. */
+.hero-scenes { display: grid; grid-template-rows: minmax(136px, 1fr) auto; min-height: calc(100svh - 61px); }
 .hero-scenes__stage { position: relative; min-height: 0; }
 .hero-scenes__track { display: flex; gap: 2px; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .hero-scenes__track > li { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; background: var(--color-surface); }
@@ -217,17 +218,15 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .hero-quiz .hero-quiz__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 8px; color: var(--color-text); font-size: .9375rem; line-height: 1.6; }
 .hero-quiz__title span { padding: 0 8px; background: var(--color-button); color: var(--color-button-text); font-size: .75rem; line-height: 1.8; }
 .hero-quiz__options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.hero-quiz a { display: grid; background: var(--color-surface); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.5; outline: 1px solid var(--color-line); outline-offset: -1px; }
+.hero-quiz a { display: grid; place-items: center; min-height: 48px; padding: 4px; background: var(--color-surface); text-align: center; text-decoration: none; font-size: .9375rem; line-height: 1.4; outline: 1px solid var(--color-line); outline-offset: -1px; }
 .hero-quiz a:is(:hover, :active) { outline: 2px solid var(--color-text); outline-offset: -2px; }
 .hero-quiz a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 1px; }
-.hero-quiz a > span:last-child { padding: 5px 2px 6px; }
-.hero-quiz__photo { position: relative; display: block; height: 84px; overflow: hidden; }
-.hero-scenes .hero-quiz__photo :is(img, svg) { position: absolute; top: 50%; left: 50%; width: 84px; max-width: none; height: auto; transform: translate(-50%, -62%); mix-blend-mode: multiply; }
 .hero-facts { display: grid; justify-items: center; gap: 2px; margin-top: 12px; color: var(--color-muted); font-size: .8125rem; line-height: 1.6; text-align: center; }
+@media (max-width: 749px) and (max-height: 700px) { .hero-scenes__content { padding-block: 14px 12px; } .hero-brands a { height: 64px; } .hero-scenes__content p { margin-bottom: 10px; } .hero-facts { margin-top: 8px; } }
+@media (max-width: 359px) { .hero-scenes__content > p { font-size: .875rem; } .hero-facts { font-size: .75rem; } }
 .hero-facts a { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; text-decoration: none; }
 @media (min-width: 750px) {
-  .hero-scenes { grid-template-rows: minmax(400px, 1fr) auto; height: min(calc(100svh - 112px), 900px); }
-  .hero-scenes:has(.hero-quiz) { height: auto; min-height: min(calc(100svh - 112px), 900px); max-height: none; }
+  .hero-scenes { grid-template-rows: minmax(240px, 1fr) auto; }
   .hero-scenes__track > li { flex: 1 1 0; }
   .hero-scenes__nav { display: none; }
   .hero-scenes__label { padding: 64px 28px 14px; }
@@ -243,6 +242,7 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
   .hero-brands a { height: 104px; }
   .hero-facts { grid-column: 1; justify-items: start; margin: 0; text-align: left; }
 }
+@media (min-width: 990px) { .hero-scenes { min-height: calc(100svh - 73px); } }
 
 /* Choose a metal, see every shape in it. White studio photos sink into the surface colour. */
 .metals { padding-bottom: 0; background: var(--color-surface); }

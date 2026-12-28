@@ -301,9 +301,9 @@
   /* First finder question in the hero: pass the answer on and continue with question two. */
   const initHeroQuiz = (root) => {
     root.addEventListener('click', (event) => {
-      const choice = event.target.closest('[data-shape]');
+      const choice = event.target.closest('[data-budget]');
       const finder = document.querySelector('[data-finder]');
-      const answer = choice && finder && [...finder.querySelectorAll('[data-finder-step="shape"] button')].find((button) => button.value === choice.dataset.shape);
+      const answer = choice && finder && [...finder.querySelectorAll('[data-finder-step="budget"] button')].find((button) => button.value === choice.dataset.budget);
       if (!answer) return;
       event.preventDefault();
       if (answer.closest('[data-finder-step]').hidden) finder.querySelector('[data-finder-reset]').click();
@@ -447,7 +447,7 @@
       results.hidden = false;
       back.hidden = false;
       heading.focus({ preventScroll: true });
-      track('recommendation_complete', [answers.shape, answers.item, answers.budget].map((answer) => answer?.value || 'any').join('/'));
+      track('recommendation_complete', [answers.budget, answers.item, answers.shape].map((answer) => answer?.value || 'any').join('/'));
     };
 
     root.addEventListener('submit', (event) => event.preventDefault());
