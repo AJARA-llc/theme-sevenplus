@@ -883,3 +883,6 @@ html:not(.js) .gallery__bar { display: none; }
   .family--compact .slider { max-width: 560px; }
 }
 @media (min-width: 990px) { .shop-links { grid-template-columns: repeat(4, 1fr); column-gap: 28px; } }
+/* Page title above full width sections: same left edge as they have, and no double gap. */
+.shopify-section:has(> .section > h1 + .rte:empty):has(+ .shopify-section > .brand-section) > .section { max-width: calc(var(--page-width) + 40px); padding-block: 28px 20px; }
+.shopify-section:has(> .section > h1 + .rte:empty):has(+ .shopify-section > .brand-section) h1 { margin: 0; }
