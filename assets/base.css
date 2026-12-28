@@ -229,16 +229,20 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .metals__coins { display: flex; justify-content: space-between; max-width: 340px; min-width: 0; margin: 0; padding: 6px 0 12px; border: 0; }
 .metals__coins .coin { min-width: 60px; }
 .metals__list { display: grid; grid-template-columns: 1fr 1fr; }
-.metals__list a { display: block; padding-bottom: 28px; text-decoration: none; }
+.metals__list > li { display: grid; }
+.metals__list a { display: flex; flex-direction: column; padding-bottom: 28px; text-decoration: none; }
 .metals__photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
 .metals__photo > span { position: absolute; inset: 0; animation: finish-in .45s ease-out; }
 .metals__photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-.metals__name { display: block; padding: 0 20px; line-height: 1.5; }
+/* The product name sits on one line across a row, whatever the text above it. */
+.metals__name { display: flex; flex: 1; flex-direction: column; padding: 0 8px 0 20px; line-height: 1.5; }
+.metals__name > :last-child { margin-top: auto; }
 .metals__name > * { display: block; }
 .metals__name strong { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; }
 .metals__name span { color: var(--color-muted); font-size: .875rem; }
-.metals__name .metals__meaning { margin-top: 4px; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; color: var(--color-text); }
-.metals__name .metals__text { margin: 6px 0; word-break: auto-phrase; text-wrap: balance; }
+.metals__name .metals__meaning { margin-top: 4px; font-size: .8125rem; font-feature-settings: "palt"; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; color: var(--color-text); }
+.metals__name .metals__text { margin: 6px 0; }
+@media (max-width: 374px) { .metals__name { padding-left: 16px; } .metals__name .metals__meaning, .metals__name .metals__text { font-size: .75rem; } .metals__name { padding-right: 4px; } }
 @media (min-width: 990px) {
   .metals__head { grid-template-columns: 1fr auto; align-items: end; }
   .metals__coins { gap: 28px; }
@@ -291,8 +295,14 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .finder--compact { background: var(--color-background); }
 .finder--compact .finder__options:not(.finder__options--text) button { display: grid; grid-template-columns: 72px 1fr; align-items: center; background: var(--color-surface); text-align: left; }
 .finder--compact .finder__options { gap: 8px; }
+.finder__options button > span:last-child { word-break: keep-all; }
+/* Every choice has the same height, with the photo filling it. */
+.finder--compact .finder__options:not(.finder__options--text) { grid-auto-rows: 1fr; }
+.finder--compact .finder__photo { height: 100%; min-height: 72px; aspect-ratio: auto; }
+.finder--compact .finder__photo:not(.finder__photo--framed) { position: relative; }
+.finder--compact .finder__photo:not(.finder__photo--framed) :is(img, svg) { position: absolute; inset: 0; }
 @media (max-width: 749px) {
-  .finder--compact .finder__options:not(.finder__options--text) button { grid-template-columns: 56px 1fr; font-size: .9375rem; }
+  .finder--compact .finder__options:not(.finder__options--text) button { grid-template-columns: 64px 1fr; font-size: .9375rem; }
   .finder--compact .finder__options button > span:last-child { padding: 8px 6px 8px 10px; }
 }
 @media (min-width: 990px) {
@@ -300,6 +310,7 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
   .finder--compact form { grid-area: 1 / 2 / 4 / 3; min-width: 0; }
   .finder--compact .finder__options { max-width: none; margin: 0; grid-template-columns: 1fr 1fr; }
   .finder--compact .finder__options:not(.finder__options--text) button { grid-template-columns: 112px 1fr; }
+  .finder--compact .finder__photo { min-height: 112px; }
   .finder--compact .finder__categories { align-self: start; }
 }
 @media (max-width: 749px) {
