@@ -71,6 +71,81 @@
   };
   initReviewSort();
 
+  /* Favorites: product handles, newest first, kept on this device. Works in memory when storage is blocked. */
+  const favorites = (() => {
+    const key = 'sevenplus:favorites';
+    const dialog = document.querySelector('[data-favorites]');
+    let memory = [];
+    const read = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(saved) ? saved.filter((handle) => typeof handle === 'string') : [];
+      } catch { return memory; }
+    };
+    const write = (handles) => {
+      memory = handles.slice(0, 50);
+      try { localStorage.setItem(key, JSON.stringify(memory)); } catch { /* private mode: lasts until the page closes */ }
+    };
+    const paint = (scope = document) => {
+      const saved = read();
+      scope.querySelectorAll('[data-favorite]').forEach((button) => button.setAttribute('aria-pressed', String(saved.includes(button.dataset.favorite))));
+      document.querySelectorAll('[data-favorites-count]').forEach((count) => { count.textContent = saved.length; count.hidden = !saved.length; });
+    };
+    if (!dialog) return { paint };
+    const list = dialog.querySelector('[data-favorites-list]');
+    const status = dialog.querySelector('[data-favorites-status]');
+    const load = async (handle) => {
+      const response = await fetch(dialog.dataset.url.replace('[handle]', encodeURIComponent(handle)));
+      if (response.status === 404) return null; /* no longer sold */
+      if (!response.ok) throw new Error(String(response.status));
+      return new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('[data-favorite-item]');
+    };
+    const open = async () => {
+      const handles = read();
+      list.replaceChildren();
+      status.textContent = handles.length ? status.dataset.loading : status.dataset.empty;
+      dialog.showModal();
+      track('favorites_open', String(handles.length));
+      if (!handles.length) return;
+      const found = await Promise.allSettled(handles.map(load));
+      const gone = handles.filter((_, i) => found[i].status === 'fulfilled' && !found[i].value);
+      if (gone.length) write(read().filter((handle) => !gone.includes(handle)));
+      const saved = read();
+      list.replaceChildren(...found.flatMap(({ value }, i) => {
+        if (!value || !saved.includes(handles[i])) return [];
+        const row = document.createElement('li');
+        row.append(document.importNode(value, true));
+        return [row];
+      }));
+      status.textContent = found.some(({ status: state }) => state === 'rejected') ? status.dataset.error : list.children.length ? '' : status.dataset.empty;
+      paint();
+    };
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-favorites-open]')) { open(); return; }
+      if (event.target.closest('[data-favorites-close]') || event.target === dialog) { dialog.close(); return; }
+      const button = event.target.closest('[data-favorite]');
+      if (!button) return;
+      const { favorite: handle } = button.dataset;
+      const saved = read();
+      const adding = !saved.includes(handle);
+      write(adding ? [handle, ...saved] : saved.filter((item) => item !== handle));
+      track(adding ? 'favorite_add' : 'favorite_remove', handle);
+      if (!adding && list.contains(button)) {
+        button.closest('li').remove();
+        if (!list.children.length) status.textContent = status.dataset.empty;
+        dialog.querySelector('[data-favorites-close]').focus();
+      }
+      paint();
+    });
+    window.addEventListener('storage', (event) => { if (event.key === key) paint(); });
+    /* Cards also arrive later (diagnosis, recommendations, sorting). */
+    new MutationObserver((changes) => {
+      if (changes.some(({ addedNodes }) => [...addedNodes].some((node) => node.nodeType === 1 && (node.matches('[data-favorite]') || node.querySelector('[data-favorite]'))))) paint();
+    }).observe(document.body, { childList: true, subtree: true });
+    return { paint };
+  })();
+  favorites.paint();
+
   /* Menus close on Escape or on a click outside. */
   const menus = '[data-drawer][open], [data-dropdown][open]';
   document.querySelectorAll('[data-drawer]').forEach((drawer) => {
