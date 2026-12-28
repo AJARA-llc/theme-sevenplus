@@ -847,7 +847,7 @@ html:not(.js) .gallery__bar { display: none; }
   .grid--shop .card__title { font-size: .9375rem; }
 }
 
-/* Shop style home: short page. Product rows, categories and brands move sideways or share one line instead of stacking. */
+/* Shop style home: short page. Products stay in two columns; categories move sideways and brands share one line. */
 .section__head--row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; margin-bottom: 14px; }
 .section__head--row h2, .shopify-section:has(> .shop-banner) ~ .shopify-section > .section > h2, .shopify-section:has(> .shop-banner) ~ .shopify-section .page-width > h2 { margin-bottom: 0 !important; }
 .shopify-section:has(> .shop-banner) ~ .shopify-section > .section > h2, .shopify-section:has(> .shop-banner) ~ .shopify-section .page-width > h2, .family--compact .section__head { margin-bottom: 14px !important; }
@@ -863,8 +863,8 @@ html:not(.js) .gallery__bar { display: none; }
 .reviews--compact .review-total__count strong { font-size: 1.75rem; }
 .reviews--compact .note { font-size: .75rem; }
 @media (max-width: 749px) {
-  .grid--shop { display: flex; gap: 10px; margin-inline: -20px !important; padding-inline: 20px !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
-  .grid--shop > li { flex: 0 0 38%; scroll-snap-align: start; }
+  .grid--shop { gap: 20px 12px; }
+  .grid--shop:not(:has(> .ranked)) > li:nth-child(n + 5) { display: none; } /* phones: four here, the rest behind "view all" */
   .tiles--grid { grid-template-columns: repeat(6, 76px); gap: 10px; margin-inline: -20px !important; padding-inline: 20px !important; overflow-x: auto; scrollbar-width: none; }
   .tiles--grid a > span:last-child { font-size: .6875rem; white-space: nowrap; }
   .tiles--grid .tiles__photo { border-radius: 50%; }
