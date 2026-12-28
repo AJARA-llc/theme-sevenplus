@@ -29,10 +29,13 @@ main:focus { outline: none; }
   .section--aside > h2 { grid-row: 1 / span 14; }
   .section--aside > :not(h2) { grid-column: 2; }
 }
-.section { padding-block: clamp(56px, 8vw, 120px); }
-/* Neighbouring sections on the plain background share one gap instead of adding two. */
-.shopify-section:has(> .section.page-width) + .shopify-section > .section.page-width,
-.shopify-section:has(> .section.page-width) + .shopify-section:not(:has(> *)) + .shopify-section > .section.page-width { padding-top: 0; }
+/* One gap between sections. Each section brings its own top and bottom space; when two neighbours
+   share the plain background the second one drops its top space, so the two never add up.
+   Tinted sections (full finder, metals, trust, brand) keep both, because their edge is visible. */
+:root { --section-gap: clamp(56px, 8vw, 104px); }
+.section { padding-block: var(--section-gap); }
+.shopify-section:has(> :is(.section:not(.finder:not(.finder--compact), .metals, .trust, .brand-section), .product)) + .shopify-section > .section:not(.finder:not(.finder--compact), .metals, .trust, .brand-section),
+.shopify-section:has(> :is(.section:not(.finder:not(.finder--compact), .metals, .trust, .brand-section), .product)) + .shopify-section:not(:has(> *)) + .shopify-section > .section:not(.finder:not(.finder--compact), .metals, .trust, .brand-section) { padding-top: 0; }
 .section__more { margin: 32px 0 0; }
 /* Section headings start at the left edge. The only gold on the page is the jewellery. */
 :is(.section, .section > .page-width, .section__head) > h2 { margin-bottom: .9em; letter-spacing: .02em; }
@@ -348,19 +351,12 @@ p.text-line:has(+ .text-line) { margin-bottom: 0; }
 .tiles__photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-surface); }
 .tiles a > span:last-child { display: block; padding: 10px 0 0; font-size: .9375rem; line-height: 1.5; }
 :is(.tiles__photo, .lines__photo, .voices__photo, .brand-story__media) :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
-.wear { padding-block: 0; }
-/* After a tinted section the heading needs its own space. */
-.shopify-section:has(> .metals) + .shopify-section > .section { padding-top: clamp(56px, 8vw, 104px); }
-.shopify-section:has(> .lines) + .shopify-section > .faq-section, .shopify-section:has(> .lines) + .shopify-section > .section { padding-top: clamp(56px, 8vw, 104px); }
-.lines { padding-bottom: 0; }
-.shopify-section:has(> .wear):has(+ .shopify-section > .brand-section) > .wear { padding-bottom: clamp(56px, 8vw, 104px); }
 .wear a { display: block; text-decoration: none; }
 .wear__caption { margin: 10px 0 0; font-size: .875rem; }
 .wear__size img { object-fit: contain; }
 .shopify-section:has(> .brand-section) { background: var(--color-button); color: var(--color-button-text); --color-line: rgb(255 255 255 / .3); --color-rule: rgb(255 255 255 / .3); --color-muted: rgb(255 255 255 / .75); }
-.brand-section.section.page-width { padding-block: 0 clamp(56px, 8vw, 104px) !important; }
+.brand-section.section.page-width { padding-block: 0 var(--section-gap) !important; }
 .brand-section { display: flex; flex-direction: column; }
-.shopify-section:has(> .brand-section.section.page-width) + .shopify-section > .section.page-width { padding-top: clamp(56px, 8vw, 104px); }
 .brand-section > h2 { order: 1; margin-top: 1.2em; }
 .brand-section > .brand-story { display: contents; }
 .brand-section .brand-story__media { order: 0; margin-inline: -20px; }
@@ -573,7 +569,7 @@ p.text-line:has(+ .text-line) { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .slider { scroll-behavior: auto; } }
 
 /* Product page */
-.product { display: grid; gap: 10px; padding-block: 0 48px; }
+.product { display: grid; gap: 10px; padding-block: 0 var(--section-gap); }
 /* One photo at a time, moved sideways like the first view. The lines under the photo show and open each one. */
 .gallery { min-width: 0; margin-inline: -20px; }
 .product__gallery { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -614,7 +610,7 @@ html:not(.js) .gallery__bar { display: none; }
 /* Existing descriptions carry inline fixed widths and padding; keep them inside small screens. */
 .product__description div { min-width: min(100%, 140px) !important; max-width: 100% !important; }
 @media (min-width: 990px) {
-  .product { grid-template-columns: 55fr 45fr; gap: 56px; padding-block: 40px 60px; }
+  .product { grid-template-columns: 55fr 45fr; gap: 56px; padding-block: 40px var(--section-gap); }
   .gallery { position: sticky; top: 92px; align-self: start; margin: 0; }
   .product__media { max-height: calc(100vh - 170px); }
   .product__gallery { max-height: calc(100vh - 170px); }
