@@ -425,7 +425,7 @@ p.text-line:has(+ .text-line) { margin-bottom: 0; }
 .lines__list { display: grid; }
 .lines a { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; }
 .lines__photo { display: block; aspect-ratio: 5 / 4; overflow: hidden; }
-.lines__photo img { object-position: 50% 30%; }
+.lines__photo img { object-position: 50% var(--focus-mobile, 30%); }
 .lines__text { position: absolute; inset: auto 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgb(18 23 26 / .78)); }
 .lines__text > * { display: block; line-height: 1.6; }
 .lines__text strong { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); font-weight: 400; line-height: 1.2; letter-spacing: .03em; }
@@ -801,7 +801,7 @@ html:not(.js) .gallery__bar { display: none; }
 .shop-banner__track > li { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; background: var(--color-surface); }
 .shop-banner__track a { display: block; height: 100%; }
 .shop-banner__track :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus, 50%); }
-.shop-banner__text { position: absolute; inset: auto 0 0; padding: 56px 130px 14px 20px; background: linear-gradient(transparent, rgb(18 23 26 / .7)); color: #fff; line-height: 1.5; }
+.shop-banner__text { position: absolute; inset: auto 0 0; padding: 64px 130px 14px 20px; background: linear-gradient(transparent, rgb(18 23 26 / .55) 45%, rgb(18 23 26 / .8)); color: #fff; line-height: 1.5; }
 .shop-banner__text > * { display: block; font-size: .8125rem; }
 .shop-banner__text strong { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; }
 .shop-banner__statement { margin-block: 14px 0; font-size: .875rem; text-align: center; }
@@ -834,7 +834,7 @@ html:not(.js) .gallery__bar { display: none; }
   .shop-banner__stage { height: clamp(300px, 42svh, 460px); }
   .shop-banner__track > li { flex: 1 1 0; }
   .shop-banner .hero-scenes__nav { display: none; }
-  .shop-banner__text { padding: 56px 24px 16px; }
+  .shop-banner__text { padding: 64px 24px 16px; }
   .tiles--grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .grid.grid--shop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .grid.grid--shop.grid--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -843,7 +843,8 @@ html:not(.js) .gallery__bar { display: none; }
   .shop-links { grid-template-columns: 1fr 1fr; column-gap: 48px; }
 }
 @media (min-width: 990px) {
-  .grid.grid--shop.grid--six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .grid.grid--shop.grid--six { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .grid--shop.grid--six > li:nth-child(n + 5) { display: none; }
   .grid--shop .card__title { font-size: .9375rem; }
 }
 
@@ -853,7 +854,7 @@ html:not(.js) .gallery__bar { display: none; }
 .shopify-section:has(> .shop-banner) ~ .shopify-section > .section > h2, .shopify-section:has(> .shop-banner) ~ .shopify-section .page-width > h2, .family--compact .section__head { margin-bottom: 14px !important; }
 .section__head--row .note { grid-row: 2; grid-column: 1 / -1; margin: 2px 0 0; }
 .section__head--row .text-link { font-size: .8125rem; }
-.grid--shop .card__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .875rem; }
+.grid--shop .card__title { font-size: .9375rem; }
 .grid--shop .card__media { margin-bottom: 8px; }
 .lines--compact h2 { padding-inline: 0; }
 .lines--compact .page-width { padding-inline: 20px; }
@@ -866,13 +867,13 @@ html:not(.js) .gallery__bar { display: none; }
   .grid--shop { gap: 20px 12px; }
   .grid--shop:not(:has(> .ranked)) > li:nth-child(n + 5) { display: none; } /* phones: four here, the rest behind "view all" */
   .tiles--grid { grid-template-columns: repeat(6, 76px); gap: 10px; margin-inline: -20px !important; padding-inline: 20px !important; overflow-x: auto; scrollbar-width: none; }
-  .tiles--grid a > span:last-child { font-size: .6875rem; white-space: nowrap; }
+  .tiles--grid a > span:last-child { font-size: .75rem; white-space: nowrap; }
   .tiles--grid .tiles__photo { border-radius: 50%; }
   .lines--compact .lines__list { grid-template-columns: 1fr 1fr; gap: 8px; }
   .lines--compact .lines__photo { aspect-ratio: 5 / 3; }
   .lines--compact .lines__text { padding: 30px 10px 8px; }
   .lines--compact .lines__text strong { font-size: .9375rem; }
-  .lines--compact .lines__text span { font-size: .75rem; }
+  .lines--compact .lines__text span { font-size: .8125rem; }
   .shop-links { grid-template-columns: 1fr 1fr; column-gap: 20px; }
   .shop-links .note { display: none; }
   .shop-links a { padding-block: 12px; font-size: .875rem; }
@@ -888,3 +889,28 @@ html:not(.js) .gallery__bar { display: none; }
 .shopify-section:has(> .section > h1 + .rte:empty):has(+ .shopify-section > .brand-section) h1 { margin: 0; }
 /* The two brand bands name themselves, so their heading is for screen readers only. */
 .lines--compact .page-width > h2 { position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
+.lines--compact .lines__text { background: linear-gradient(transparent, rgb(18 23 26 / .5) 40%, rgb(18 23 26 / .82)); }
+@media (min-width: 750px) { .lines__photo img { object-position: 50% var(--focus, 30%); } }
+
+/* Card names: the product name on one line, its reading below, so prices line up and words never break in the middle. */
+.card__kana { display: block; min-height: 1.5em; color: var(--color-muted); font-family: var(--font-body); font-size: .75rem; line-height: 1.5; }
+.grid :is(.card__title):not(:has(.card__kana))::after { content: ""; display: block; height: 1.125rem; }
+.grid--lead > :first-child .card__title:not(:has(.card__kana))::after { height: 1px; }
+
+/* Links that stand alone are at least 44px tall to tap, without taking more room. */
+.section__head--row .text-link, .purchase-info .text-link, .buy-assurance .text-link { position: relative; }
+.section__head--row .text-link::after, .purchase-info .text-link::after, .buy-assurance .text-link::after { content: ""; position: absolute; inset: 50% -6px auto; height: 44px; transform: translateY(-50%); }
+
+/* The same heading sizes on every shop page as on the shop style home. */
+body:is(.template-collection, .template-product, .template-cart, .template-search, .template-page) main :is(.section, .section > .page-width, .section__head, .metals__head) > h2 { font-size: clamp(1.375rem, 1.2rem + 1vw, 1.875rem); }
+body.template-collection .section > .collection-head > h1 { margin: 0; font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); }
+.template-collection #products { padding-top: 28px; }
+.collection-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 18px; }
+.collection-head .facets { margin: 0; }
+.collection-head--text .rte { flex-basis: 100%; order: 3; }
+@media (min-width: 990px) {
+  .template-collection #products { padding-top: 40px; }
+  .collection-head { margin-bottom: 26px; }
+  [data-product-grid] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 749px) { .lines__photo img { transform: scale(var(--zoom-mobile, 1)); transform-origin: 60% 78%; } }
