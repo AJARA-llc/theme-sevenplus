@@ -187,6 +187,24 @@
     markAvailability();
   };
 
+  /* Long descriptions: every h2 becomes a section that opens on tap; the first one starts open. Nothing is removed. */
+  const initDescription = (root) => {
+    [...root.querySelectorAll('h2')].forEach((title, index) => {
+      const body = [];
+      for (let node = title.nextSibling; node && node.nodeName !== 'H2'; node = node.nextSibling) body.push(node);
+      if (!body.some((node) => node.nodeType === 1)) return;
+      const section = document.createElement('details');
+      const summary = document.createElement('summary');
+      const content = document.createElement('div');
+      section.className = 'faq';
+      section.open = index === 0;
+      title.before(section);
+      summary.append(title);
+      content.append(...body);
+      section.append(summary, content);
+    });
+  };
+
   /* Appears once the real buy button has scrolled off the top (small screens only, see CSS). */
   const initSticky = (root) => {
     const sticky = root.querySelector('[data-sticky-buy]');
@@ -470,6 +488,7 @@
     scope.querySelectorAll('[data-video]').forEach(initVideo);
     scope.querySelectorAll('[data-product]').forEach(initProduct);
     scope.querySelectorAll('[data-product]').forEach(initSticky);
+    scope.querySelectorAll('[data-description]').forEach(initDescription);
     scope.querySelectorAll('[data-hero]').forEach(initHero);
     scope.querySelectorAll('[data-metals]').forEach(initMetals);
     scope.querySelectorAll('[data-coupon]').forEach(initCoupon);
