@@ -359,6 +359,19 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 .brand-story__media { aspect-ratio: 1; overflow: hidden; background: var(--color-surface); }
 .brand-story__media img { object-position: 50% 20%; }
 .brand-story__link { margin: 20px 0 0; }
+.review-total { display: grid; gap: 14px 40px; margin-bottom: 32px; padding: 24px 20px; background: var(--color-surface); }
+.review-total p { margin: 0; }
+.review-total__count { font-size: 1rem; line-height: 1.2; }
+.review-total__count strong { margin-right: 6px; font-family: var(--font-body); font-size: 3.5rem; font-weight: 400; line-height: 1; letter-spacing: -.01em; }
+.review-total__average { font-size: .9375rem; }
+.review-total__products { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.review-total__products a { display: block; padding-block: 4px; font-size: .8125rem; line-height: 1.6; text-decoration: none; }
+.review-total__products a > span { display: block; }
+@media (min-width: 990px) {
+  .review-total { grid-template-columns: auto auto 1fr; align-items: center; padding: 32px 40px; }
+  .review-total__count strong { font-size: 4.5rem; }
+  .review-total__products { grid-template-columns: repeat(4, auto); justify-content: end; gap: 28px; }
+}
 .voices { display: grid; gap: 28px; }
 .voices > li { display: grid; gap: 6px 18px; align-content: start; }
 .voices > li:has(.voices__photo) { grid-template-columns: 104px 1fr; }
