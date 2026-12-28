@@ -280,6 +280,25 @@
   };
 
   /* Native horizontal scrolling; the buttons are a mouse and keyboard convenience. */
+  /* Hero scenes: the buttons follow the photo on screen and open the one that is tapped. */
+  const initScenes = (root) => {
+    const track = root.querySelector('[data-scenes-track]');
+    const buttons = [...root.querySelectorAll('[data-scenes-nav] button')];
+    if (!track || !buttons.length) return;
+    const slides = [...track.children];
+    const update = () => {
+      const active = Math.min(slides.length - 1, Math.round(track.scrollLeft / slides[0].offsetWidth));
+      buttons.forEach((button, index) => (index === active ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current')));
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  };
+
   const initSlider = (root) => {
     const track = root.querySelector('[data-slider-track]');
     const controls = root.querySelector('[data-slider-controls]');
@@ -455,12 +474,13 @@
     scope.querySelectorAll('[data-metals]').forEach(initMetals);
     scope.querySelectorAll('[data-coupon]').forEach(initCoupon);
     scope.querySelectorAll('[data-slider]').forEach(initSlider);
+    scope.querySelectorAll('[data-scenes]').forEach(initScenes);
   };
   init(document);
   document.addEventListener('shopify:section:load', (event) => init(event.target));
   /* Bring the slide being edited into view in the theme editor. */
   document.addEventListener('shopify:block:select', (event) => {
-    event.target.closest('[data-slider-track]')?.scrollTo({ left: event.target.offsetLeft - event.target.parentElement.offsetLeft });
+    event.target.closest('[data-slider-track], [data-scenes-track]')?.scrollTo({ left: event.target.offsetLeft - event.target.parentElement.offsetLeft });
   });
 
   /* Recommendations are only available through the section rendering endpoint. */

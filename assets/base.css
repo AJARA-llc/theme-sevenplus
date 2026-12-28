@@ -175,14 +175,19 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
   .hero-photo .button { padding-inline: 34px; font-size: .9375rem; }
 }
 
-/* Hero with worn scenes: portrait photos side by side. On phones the next one shows at the edge. */
+/* Hero with worn scenes. Phones: one photo at a time, with small buttons that show which one is open. Wider screens: all side by side. */
 .hero-scenes { display: grid; grid-template-rows: minmax(250px, 1fr) auto; height: calc(100svh - 54px); min-height: 590px; max-height: 860px; }
-.hero-scenes__track { display: flex; gap: 2px; min-height: 0; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.hero-scenes__track > li { position: relative; flex: 0 0 86%; overflow: hidden; scroll-snap-align: start; background: var(--color-surface); }
-.hero-scenes__track > li:last-child { scroll-snap-align: end; }
+.hero-scenes__stage { position: relative; min-height: 0; }
+.hero-scenes__track { display: flex; gap: 2px; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero-scenes__track > li { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; background: var(--color-surface); }
+.hero-scenes__nav { position: absolute; right: 12px; bottom: 9px; display: flex; }
+.hero-scenes__nav button { display: grid; place-items: center; width: 34px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-scenes__nav button::before { content: ""; width: 24px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .5); transition: background-color .2s; }
+.hero-scenes__nav button[aria-current]::before { background: #fff; }
+.hero-scenes__nav button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .hero-scenes__track a { display: block; height: 100%; }
 .hero-scenes__track :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus, 50%); }
-.hero-scenes__label { position: absolute; inset: auto 0 0; display: flex; align-items: baseline; gap: 12px; padding: 64px 20px 14px; background: linear-gradient(transparent, rgb(30 14 24 / .7)); color: #fff; font-size: .875rem; line-height: 1.5; }
+.hero-scenes__label { position: absolute; inset: auto 0 0; display: flex; align-items: baseline; gap: 12px; padding: 64px 128px 14px 20px; background: linear-gradient(transparent, rgb(30 14 24 / .7)); color: #fff; font-size: .875rem; line-height: 1.5; }
 .hero-scenes__label strong { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; }
 .hero-scenes__content { padding-block: 20px 12px; }
 .hero-scenes h2 { margin-bottom: .35em; font-size: clamp(1.75rem, 8.4vw, 3.5rem); line-height: 1.32; }
@@ -193,7 +198,8 @@ html:has(.campaign.is-sticky):not(:has(.campaign img)) { scroll-padding-top: 130
 @media (min-width: 750px) {
   .hero-scenes { height: min(calc(100svh - 112px), 900px); }
   .hero-scenes__track > li { flex: 1 1 0; }
-  .hero-scenes__label { padding-inline: 28px; }
+  .hero-scenes__nav { display: none; }
+  .hero-scenes__label { padding: 64px 28px 14px; }
   .hero-scenes__content { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 40px; padding-block: 28px 32px; }
   .hero-scenes h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); margin-bottom: .2em; }
   .hero-scenes h2 br { display: none; }
