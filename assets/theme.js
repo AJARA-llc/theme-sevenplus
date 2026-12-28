@@ -306,7 +306,18 @@
     const update = () => films.forEach((film) => {
       film.muted = true;
       if (stopped || !inView || !film.checkVisibility()) { film.pause(); return; }
-      film.play().then(() => { film.classList.add('is-playing'); pause.hidden = false; }).catch(() => { /* autoplay refused: the still picture stays */ });
+      film.play().then(() => {
+        film.classList.add('is-playing');
+        root.classList.remove('is-still');
+        pause.hidden = false;
+      }).catch((error) => {
+        if (error.name !== 'NotAllowedError') return; /* interrupted by a pause, for example */
+        /* Low power mode refuses autoplay: the still picture drifts slowly and the button starts the film. */
+        stopped = true;
+        root.classList.add('is-still');
+        pause.hidden = false;
+        pause.setAttribute('aria-pressed', 'true');
+      });
     });
     pause.addEventListener('click', () => {
       stopped = !stopped;

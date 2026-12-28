@@ -976,3 +976,7 @@ body.template-collection .section > .collection-head > h1 { margin: 0; font-size
 }
 @media (max-width: 749px) and (max-height: 620px) { .shop-hero__clip :is(img, video, svg) { height: 116%; top: -16%; } .shop-hero__brands a { min-height: 50px; } }
 .finder--slim .finder__status p:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-hero.is-still .shop-hero__clip > img { animation: hero-drift 14s ease-in-out infinite alternate; transform-origin: 60% 60%; }
+  @keyframes hero-drift { to { transform: scale(1.09); } }
+}
