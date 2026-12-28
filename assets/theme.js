@@ -187,6 +187,15 @@
     markAvailability();
   };
 
+  /* Wide screens show the first seven photos; the button opens the rest. */
+  const initGallery = (root) => {
+    root.querySelector('[data-gallery-more]')?.addEventListener('click', (event) => {
+      root.classList.add('is-open');
+      root.querySelectorAll('.product__media')[7]?.scrollIntoView({ block: 'nearest' });
+      event.currentTarget.remove();
+    });
+  };
+
   /* Long descriptions: every h2 becomes a section that opens on tap; the first one starts open. Nothing is removed. */
   const initDescription = (root) => {
     [...root.querySelectorAll('h2')].forEach((title, index) => {
@@ -504,6 +513,7 @@
     scope.querySelectorAll('[data-product]').forEach(initProduct);
     scope.querySelectorAll('[data-product]').forEach(initSticky);
     scope.querySelectorAll('[data-description]').forEach(initDescription);
+    scope.querySelectorAll('[data-gallery]').forEach(initGallery);
     scope.querySelectorAll('[data-hero]').forEach(initHero);
     scope.querySelectorAll('[data-metals]').forEach(initMetals);
     scope.querySelectorAll('[data-coupon]').forEach(initCoupon);
